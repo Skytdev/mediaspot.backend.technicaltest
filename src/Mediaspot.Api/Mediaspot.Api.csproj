@@ -16,4 +16,8 @@
     <ProjectReference Include="..\Mediaspot.Infrastructure\Mediaspot.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Controllers\" />
+  </ItemGroup>
+
 </Project>
