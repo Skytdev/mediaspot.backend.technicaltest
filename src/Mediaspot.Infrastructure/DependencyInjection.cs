@@ -1,6 +1,7 @@
 ﻿using Mediaspot.Application.Assets.Commands.Create;
 using Mediaspot.Application.Common;
 using Mediaspot.Infrastructure.Persistence;
+using Mediaspot.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IAssetRepository, AssetRepository>();
         services.AddScoped<ITranscodeJobRepository, TranscodeJobRepository>();
+        services.AddScoped<ITitleRepository, TitleRepository>();
 
         // MediatR
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CreateAssetCommand).Assembly));
