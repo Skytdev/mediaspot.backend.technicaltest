@@ -56,6 +56,11 @@ public sealed class MediaspotDbContext(DbContextOptions<MediaspotDbContext> opti
             b.Property(j => j.Preset).IsRequired();
             b.Property(j => j.Status);
             b.HasIndex(j => new { j.AssetId, j.Status });
+            b.Property(j => j.AssetId).IsRequired();
+            b.Property(j => j.MediaFileId).IsRequired();
+            b.Property(j => j.Status).IsRequired();
+            b.Property(j => j.CreatedAt).IsRequired();
+            b.Property(j => j.UpdatedAt);
         });
 
         modelBuilder.Entity<Title>(b =>
